@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <rect width="120" height="120" rx="18" fill="#1f2937"/>
+  <rect x="18" y="24" width="34" height="44" rx="4" fill="#374151" stroke="#60a5fa" stroke-width="2"/>
+  <path d="M24 34h22M24 42h22M24 50h14" stroke="#93c5fd" stroke-width="2" stroke-linecap="round"/>
+  <text x="24" y="62" font-family="monospace" font-size="7" fill="#60a5fa">XEL</text>
+  <path d="M58 46h14l-4-4m4 4l-4 4" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="68" y="52" width="34" height="44" rx="4" fill="#374151" stroke="#34d399" stroke-width="2"/>
+  <path d="M74 62h22M74 70h22M74 78h22M74 86h22M85 62v24" stroke="#86efac" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="75" y="92" font-family="monospace" font-size="7" fill="#34d399">CSV</text>
+</svg>
