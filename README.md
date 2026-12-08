@@ -29,6 +29,10 @@ Output columns:
 
 `utc_time,event_name,username,client_app,session_id,statement,batch_text,sql_text`
 
+## Website
+
+Static project page: `pages/public/index.html`.
+
 ## Notes
 
 - Uses `Microsoft.SqlServer.XEvent.XELite` to read the binary `.xel` format.
