@@ -21,6 +21,8 @@ jobs:
       - name: Build
         run: |
           echo "Build"
+          dotnet publish xel2csv/xel2csv.csproj -c Release -r linux-x64 --self-contained true -p:PublishSingleFile=true || exit 1
+          cp xel2csv/bin/Release/net10.0/linux-x64/publish/xel2csv xel2csv.bin || exit 1
           # dotnet publish apic/apic.csproj -c Release -r  win-x64 /p:PublishSingleFile=true
           # dir apic/bin/Release/net10.0/win-x64/publish/
           
