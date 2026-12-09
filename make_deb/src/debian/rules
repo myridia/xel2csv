@@ -1,0 +1,17 @@
+#!/usr/bin/make -f
+
+export DOTNET_CLI_TELEMETRY_OPTOUT=1
+export DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+
+override_dh_auto_build:
+	dotnet publish ../../xel2csv/xel2csv.csproj -c Release -r linux-x64 --self-contained true -p:PublishSingleFile=true -o $(CURDIR)/build_out
+
+override_dh_auto_test:
+
+override_dh_auto_install:
+	install -D -m 0755 $(CURDIR)/build_out/xel2csv $(CURDIR)/debian/xel2csv/usr/bin/xel2csv
