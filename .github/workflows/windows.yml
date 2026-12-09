@@ -19,18 +19,18 @@ jobs:
 
       - name: Build
         run: |
-          dotnet publish apic/apic.csproj -c Release -r  win-x64 /p:PublishSingleFile=true
-          dir apic/bin/Release/net10.0/win-x64/publish/
-          
+          echo "Build"
+          dotnet publish xel2csv/xel2csv.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true || exit 1
+          cp xel2csv/bin/Release/net10.0/linux-x64/publish/xel2csv xel2csv-win-x64 || exit 1
+            
       - name: Release
         uses: svenstaro/upload-release-action@v2
         with:
           repo_token: ${{ secrets.GITHUB_TOKEN }}
-          file: 'apic/bin/Release/net10.0/win-x64/publish/apic.exe'
+          file: 'xel2csv-win-x64'
           tag: ${{ github.ref }}
           overwrite: true
           file_glob: true
-
 
           
 
