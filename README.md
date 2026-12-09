@@ -20,13 +20,17 @@ This publishes a self-contained single-file Linux binary and copies it to `./xel
 
 ## Usage
 
+After installing the `.deb`, the command is `xel2csv`:
+
 ```sh
-./xel2csv.bin --help
-./xel2csv.bin update_0_134412042057750000.xel > test.csv
-./xel2csv.bin *.xel > all.csv
+xel2csv --help
+xel2csv update_0_134412042057750000.xel > test.csv
+xel2csv *.xel > all.csv
 ```
 
-Output columns:
+For a locally published binary, use `./xel2csv.bin` in place of `xel2csv`.
+
+Output is plain UTF-8 text (no binary/NUL bytes). Output columns:
 
 `utc_time,event_name,username,client_app,session_id,statement,batch_text,sql_text`
 

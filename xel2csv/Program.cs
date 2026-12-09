@@ -1,4 +1,7 @@
+using System.Text;
 using Microsoft.SqlServer.XEvent.XELite;
+
+Console.OutputEncoding = new UTF8Encoding(false);
 
 if (args.Length == 0)
 {
@@ -51,15 +54,15 @@ static void PrintHelp(TextWriter output)
     output.WriteLine("xel2csv - convert SQL Server Extended Events .xel files to CSV");
     output.WriteLine();
     output.WriteLine("Usage:");
-    output.WriteLine("  xel2csv.bin [options] <file.xel> [...] > out.csv");
+    output.WriteLine("  xel2csv [options] <file.xel> [...] > out.csv");
     output.WriteLine();
     output.WriteLine("Options:");
     output.WriteLine("  -h, --help     Show this help and exit");
     output.WriteLine();
     output.WriteLine("Examples:");
-    output.WriteLine("  ./xel2csv.bin update_0_134412042057750000.xel > test.csv");
-    output.WriteLine("  ./xel2csv.bin session_0_*.xel > all.csv");
-    output.WriteLine("  ./xel2csv.bin *.xel > all.csv");
+    output.WriteLine("  xel2csv update_0_134412042057750000.xel > test.csv");
+    output.WriteLine("  xel2csv session_0_*.xel > all.csv");
+    output.WriteLine("  xel2csv *.xel > all.csv");
     output.WriteLine();
     output.WriteLine("Output columns:");
     output.WriteLine("  utc_time,event_name,username,client_app,session_id,statement,batch_text,sql_text");
@@ -67,12 +70,22 @@ static void PrintHelp(TextWriter output)
 
 static string Field(IXEvent xevent, string name)
 {
-    return xevent.Fields.TryGetValue(name, out object? value) ? value?.ToString() ?? "" : "";
+    return Clean(xevent.Fields.TryGetValue(name, out object? value) ? value?.ToString() ?? "" : "");
 }
 
 static string Action(IXEvent xevent, string name)
 {
-    return xevent.Actions.TryGetValue(name, out object? value) ? value?.ToString() ?? "" : "";
+    return Clean(xevent.Actions.TryGetValue(name, out object? value) ? value?.ToString() ?? "" : "");
+}
+
+static string Clean(string value)
+{
+    if (value.IndexOf('\0') < 0)
+    {
+        return value;
+    }
+
+    return value.Replace("\0", "");
 }
 
 static string Csv(string value)
