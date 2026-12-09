@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>xel2csv</title>
+  <meta name="description" content="Convert SQL Server Extended Events .xel binary files to CSV on Linux.">
+  <style>
+    :root { --bg:#111827; --card:#1f2937; --line:#374151; --ink:#e5e7eb; --muted:#9ca3af; --accent:#60a5fa; --ok:#34d399; }
+    * { box-sizing: border-box; }
+    body { margin:0; font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; color:var(--ink); background:linear-gradient(180deg,#0b1220 0%, #111827 100%); }
+    .wrap { max-width:920px; margin:0 auto; padding:40px 20px 64px; }
+    header { display:flex; gap:18px; align-items:center; margin-bottom:28px; }
+    h1 { margin:0; font-size:2.2rem; line-height:1.1; }
+    .tag { color:var(--muted); margin:4px 0 0; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:22px; margin:16px 0; }
+    h2 { margin:0 0 10px; font-size:1.1rem; color:var(--accent); }
+    p { margin:0 0 10px; }
+    pre { margin:0; padding:14px 16px; overflow:auto; background:#0b1220; border:1px solid var(--line); border-radius:8px; color:#d1fae5; }
+    code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:0.95em; }
+    ul { margin:0; padding-left:20px; }
+    li { margin:6px 0; }
+    .cols { margin:0; padding-left:20px; columns:2 260px; }
+    a { color:#93c5fd; }
+    footer { margin-top:28px; color:var(--muted); font-size:0.95rem; }
+    .pill { display:inline-block; padding:2px 10px; border-radius:999px; background:#0b2a1f; color:var(--ok); border:1px solid #14532d; font-size:0.85rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img src="img/xel2csv.svg" alt="xel2csv logo" width="96" height="96">
+      <div>
+        <h1>xel2csv</h1>
+        <p class="tag">Convert SQL Server Extended Events <code>.xel</code> files to CSV on Linux.</p>
+        <span class="pill">.NET / self-contained single file</span>
+      </div>
+    </header>
+
+    <div class="card">
+      <h2>What it does</h2>
+      <p><code>xel2csv</code> reads the binary <code>.xel</code> files produced by SQL Server Extended Events and writes a CSV to standard output. It runs on Linux as a self-contained single-file binary.</p>
+    </div>
+
+    <div class="card">
+      <h2>Build</h2>
+      <p>Build requires the .NET SDK on the host.</p>
+      <pre><code>./ask.sh
+# or
+./build.sh</code></pre>
+      <p style="margin-top:10px">This publishes a self-contained <code>linux-x64</code> single-file binary and copies it to <code>./xel2csv.bin</code>.</p>
+    </div>
+
+    <div class="card">
+      <h2>Usage</h2>
+      <pre><code>./xel2csv.bin --help
+./xel2csv.bin update_0_134412042057750000.xel &gt; test.csv
+./xel2csv.bin *.xel &gt; all.csv</code></pre>
+    </div>
+
+    <div class="card">
+      <h2>Output columns</h2>
+      <ul class="cols">
+        <li><code>utc_time</code></li>
+        <li><code>event_name</code></li>
+        <li><code>username</code></li>
+        <li><code>client_app</code></li>
+        <li><code>session_id</code></li>
+        <li><code>statement</code></li>
+        <li><code>batch_text</code></li>
+        <li><code>sql_text</code></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>How it works</h2>
+      <ul>
+        <li>Reads the <code>.xel</code> binary format with <code>Microsoft.SqlServer.XEvent.XELite</code>.</li>
+        <li>Exports one CSV row per event with the selected actions and fields.</li>
+        <li>Writes to stdout so it fits normal shell pipelines.</li>
+      </ul>
+    </div>
+
+    <footer>
+      <p>Source: <a href="https://github.com/myridia/xel2csv">github.com/myridia/xel2csv</a> · License: GPL-3.0</p>
+    </footer>
+  </div>
+</body>
+</html>
