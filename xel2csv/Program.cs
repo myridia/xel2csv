@@ -2,12 +2,25 @@ using Microsoft.SqlServer.XEvent.XELite;
 
 if (args.Length == 0)
 {
-    Console.Error.WriteLine("usage: xel2csv <file.xel> [...] > out.csv");
+    PrintHelp(Console.Error);
+    return 2;
+}
+
+if (args.Any(a => a == "-h" || a == "--help"))
+{
+    PrintHelp(Console.Out);
+    return 0;
+}
+
+var files = args.Where(a => a != "--").ToArray();
+if (files.Length == 0)
+{
+    PrintHelp(Console.Error);
     return 2;
 }
 
 Console.WriteLine("utc_time,event_name,username,client_app,session_id,statement,batch_text,sql_text");
-foreach (var path in args)
+foreach (var path in files)
 {
     if (!File.Exists(path))
     {
@@ -32,6 +45,25 @@ foreach (var path in args)
 }
 
 return 0;
+
+static void PrintHelp(TextWriter output)
+{
+    output.WriteLine("xel2csv - convert SQL Server Extended Events .xel files to CSV");
+    output.WriteLine();
+    output.WriteLine("Usage:");
+    output.WriteLine("  xel2csv.bin [options] <file.xel> [...] > out.csv");
+    output.WriteLine();
+    output.WriteLine("Options:");
+    output.WriteLine("  -h, --help     Show this help and exit");
+    output.WriteLine();
+    output.WriteLine("Examples:");
+    output.WriteLine("  ./xel2csv.bin update_0_134412042057750000.xel > test.csv");
+    output.WriteLine("  ./xel2csv.bin session_0_*.xel > all.csv");
+    output.WriteLine("  ./xel2csv.bin *.xel > all.csv");
+    output.WriteLine();
+    output.WriteLine("Output columns:");
+    output.WriteLine("  utc_time,event_name,username,client_app,session_id,statement,batch_text,sql_text");
+}
 
 static string Field(IXEvent xevent, string name)
 {

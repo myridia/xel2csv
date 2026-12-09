@@ -21,7 +21,8 @@ This publishes a self-contained single-file Linux binary and copies it to `./xel
 ## Usage
 
 ```sh
-./xel2csv.bin update_0_134412042057750000.xel > update.csv
+./xel2csv.bin --help
+./xel2csv.bin update_0_134412042057750000.xel > test.csv
 ./xel2csv.bin *.xel > all.csv
 ```
 

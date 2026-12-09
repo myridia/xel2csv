@@ -1,3 +1,5 @@
+*.csv 
+*.xel
 # Build output
 xel2csv/bin/
 xel2csv/obj/
