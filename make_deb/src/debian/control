@@ -1,0 +1,21 @@
+Source: xel2csv
+Section: utils
+Priority: optional
+Maintainer: veto <info@myridia.com>
+Rules-Requires-Root: no
+Build-Depends:
+ debhelper-compat (= 13),
+Standards-Version: 4.7.2
+Homepage: https://github.com/myridia/xel2csv
+
+Package: xel2csv
+Architecture: any
+Depends:
+ ${shlibs:Depends},
+ ${misc:Depends},
+Description: convert SQL Server Extended Events .xel files to CSV
+ xel2csv reads binary .xel files produced by SQL Server Extended Events
+ and writes CSV rows to standard output.
+ .
+ The output columns are utc_time, event_name, username, client_app,
+ session_id, statement, batch_text and sql_text.
