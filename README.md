@@ -32,7 +32,7 @@ For a locally published binary, use `./xel2csv.bin` in place of `xel2csv`.
 
 Output is plain UTF-8 text (no binary/NUL bytes). Output columns:
 
-`utc_time,event_name,username,client_app,session_id,statement,batch_text,sql_text`
+`utc_time,event_name,username,client_app,session_id,statement,batch_text,sql_text,database_name,client_hostname,duration,cpu_time,logical_reads,writes,row_count` first (fixed, always present), then every other action and field found in the input files — actions first, each group sorted by name (e.g. `request_id`, `transaction_id`, `transaction_sequence`). A name that is both an action and a field gets an `action_` / `field_` prefix. Finding the extra columns needs a first pass over the files; `--core` skips it and writes only the fixed columns in one pass.
 
 ## Website
 
